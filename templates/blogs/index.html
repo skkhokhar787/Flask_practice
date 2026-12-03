@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blogs | Flask App</title>
+
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <h1>Bolgs!</h1>
+
+    <table class="table">
+        <thead class="thead">
+            <th>ID</th>
+            <th>Title</th>
+            <th>Content</th>
+            <th>Thumbnail</th>
+            <th>Posted_date</th>
+        </thead>
+        <tbody class="tbody">
+            {% for blog in blogs %}
+                <tr class="trow">
+                    <td> {{blog.id}} </td>
+                    <td> {{blog.title}} </td>
+                    <td> {{blog.des}} </td>
+                    <td>
+                        <img 
+                            src="{{url_for('static', filename = 'images/' + blog.image_file)}}"
+                            alt="blog.image_file"
+                            width="70"
+                         >
+                    </td>
+                    <td> {{blog.posted_date}} </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ url_for('create_blog') }}">Add New Blog</a>
+</body>
+</html>

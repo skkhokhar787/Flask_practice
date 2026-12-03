@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Blogs</title>
+</head>
+<body>
+    <h1>Create New Blog</h1>
+
+    <form action="{{ url_for('create_blog') }}" method="post" enctype="multipart/form-data">
+        <label for="title">Title:</label><br>
+        <input type="text" id="title" name="title">
+        <br>
+        <label for="content">Content:</label>
+        <br>
+        <textarea name="content" id="content"></textarea>
+        <br>
+        <label for="image_file">Upload image</label>
+        <br>
+        <input type="file" name="image_file" id="image_file">
+        <br><br>
+        <input type="submit">
+    </form>
+
+    <a href="{{url_for('blogs')}}">back to blogs</a>
+</body>
+</html>
