@@ -7,8 +7,12 @@
 </head>
 <body>
 
+    {% extends 'base.html' %}
+    
+    {% block content %}
+
     <h1>Users</h1>
-    <a href="{{url_for('new_user')}}">Add new user</a>
+    <a href="{{url_for('register')}}">Add new user</a>
 
     {% with messages = get_flashed_messages(with_categories=true) %}
     {% if messages %}
@@ -20,28 +24,40 @@
     {% endif %}
     {% endwith %}
 
-    <table>
-        <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Actions</th>
-        </tr>
-        {% for user in users %}
-        <tr>
-            <td> {{user.id}} </td>
-            <td> {{user.name}} </td>
-            <td> {{user.email}} </td>
-            <td>
-                <a href="/users/{{user.id}}/edit">Edit</a>
-                <a href="/users/{{user.id}}">Show</a>
-                <form action="{{url_for('delete_user', id = user.id)}}" method="POST">
-                    {{form.hidden_tag()}}
-                    <input type="submit" value="Delete" onclick="return confirm('Are you sure to delete this user..')">
-                </form>
-            </td>
-        </tr>
-        {% endfor %}
-    </table>
+    <div class="users-table-wrap">
+        <table class="users-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Password</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.name }}</td>
+                    <td>{{ user.email }}</td>
+                    <td class="password-status">
+                        {% if user.password %}********{% else %}Not set{% endif %}
+                    </td>
+                    <td class="user-actions">
+                        <a href="/users/{{ user.id }}/edit">Edit</a>
+                        <a href="/users/{{ user.id }}">Show</a>
+                        <form action="{{ url_for('delete_user', id=user.id) }}" method="POST">
+                            {{ form.hidden_tag() }}
+                            <input type="submit" value="Delete"
+                                onclick="return confirm('Are you sure to delete this user?')">
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endblock %}
 </body>
 </html>

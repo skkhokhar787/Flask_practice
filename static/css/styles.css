@@ -1,17 +1,81 @@
-.table {
-    width: 50%;
+.users-table-wrap {
+    max-width: 100%;
+    margin: 1.25rem 0;
+    overflow-x: auto;
+    border: 1px solid #dbe3ee;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+.users-table {
+    width: 100%;
+    min-width: 600px;
     border-collapse: collapse;
+    color: #1e293b;
 }
 
-.table, th, td {
-    border: 1px solid black;
-}
-
-th, td {
-    padding: 10px;
+.users-table th,
+.users-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid #e8edf3;
     text-align: left;
+    vertical-align: middle;
 }
 
-th {
-    background-color: #f2f2f2;
+.users-table th {
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.users-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.users-table tbody tr:hover {
+    background: #f8fbff;
+}
+
+.password-status {
+    color: #64748b;
+    font-family: monospace;
+    letter-spacing: 0.08em;
+}
+
+.user-actions {
+    white-space: nowrap;
+}
+
+.user-actions a {
+    display: inline-block;
+    margin-right: 0.65rem;
+    color: #1d4ed8;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.user-actions a:hover {
+    text-decoration: underline;
+}
+
+.user-actions form {
+    display: inline-block;
+    margin: 0;
+}
+
+.user-actions input[type="submit"] {
+    padding: 0.4rem 0.65rem;
+    border: 1px solid #fecdd3;
+    border-radius: 6px;
+    background: #fff1f2;
+    color: #be123c;
+    cursor: pointer;
+    font: inherit;
+}
+
+.user-actions input[type="submit"]:hover {
+    background: #ffe4e6;
 }

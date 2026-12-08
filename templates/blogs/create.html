@@ -6,6 +6,9 @@
     <title>Create Blogs</title>
 </head>
 <body>
+    {% extends 'base.html' %}
+    
+    {% block content %}
     <h1>Create New Blog</h1>
 
     <form action="{{ url_for('create_blog') }}" method="post" enctype="multipart/form-data">
@@ -24,5 +27,7 @@
     </form>
 
     <a href="{{url_for('blogs')}}">back to blogs</a>
+
+    {% endblock %}
 </body>
 </html>

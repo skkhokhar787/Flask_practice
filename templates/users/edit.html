@@ -7,7 +7,9 @@
 
 <body>
 
-
+    {% extends 'base.html' %}
+    
+    {% block content %}
 
 
     {% with messages = get_flashed_messages(with_categories=true) %}
@@ -43,6 +45,8 @@
 
         {{ form.submit() }}
     </form>
+
+    {% endblock %}
 
 </body>
 

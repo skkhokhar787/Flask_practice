@@ -1,9 +1,11 @@
 from flask import Flask, request, render_template, redirect, url_for, flash
-from form import MyForm
+from form import MyForm, RegisterationFrom, LoginFrom
 from flask_sqlalchemy import SQLAlchemy 
 from datetime import datetime
 import os
 from werkzeug.utils import secure_filename
+from werkzeug.security import generate_password_hash, check_password_hash
+from flask_login import UserMixin, LoginManager, login_user,logout_user, current_user, login_required
 
 
 app = Flask(__name__)
@@ -15,17 +17,30 @@ app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
 app.config['UPLOAD_FOLDER'] = os.path.join(os.getcwd(), 'static/images')
 app.config['ALLOWED_EXTENTIONS'] = set(['png', 'jpg', 'jpeg', 'gif'])
 
+login_manager = LoginManager(app)
+login_manager.login_view = 'login'
+
+
 db = SQLAlchemy(app)
 
-class User(db.Model):
+class User(db.Model, UserMixin):
    id = db.Column(db.Integer,primary_key = True)
    name = db.Column(db.String(100))
    email = db.Column(db.String(100))
+   password = db.Column(db.String(32))
+   password = db.Column(db.String(32))
    
    profile = db.relationship('Profile', backref = 'user', uselist = False)
 
    def __repr__(self):
       return f"user('{self.name} , {self.email}')"
+   
+
+@login_manager.user_loader
+def load_user(user_id):
+   return User.query.get(int(user_id))
+
+
    
 class Profile(db.Model) :
    __tablename__ = 'profiles'
@@ -149,6 +164,48 @@ def create_blog() :
       return redirect(url_for('blogs'))
    return render_template('/blogs/create.html')
 
+
+
+@app.route('/register', methods = ['GET', 'POST'])
+def register() :
+   form = RegisterationFrom()
+   if form.validate_on_submit() :
+      hashed_password = generate_password_hash(form.password.data)
+      new_user = User(
+         name = form.name.data,
+         email = form.email.data,
+         password = hashed_password
+      )
+      db.session.add(new_user)
+      db.session.commit()
+      return redirect(url_for('login'))
+   return render_template('auth/register.html', form = form)
+
+@app.route('/login', methods = ['GET', 'POST'])
+def login() :
+   form = LoginFrom()
+   if form.validate_on_submit():
+      user = User.query.filter_by(email = form.email.data).first()
+      if user and user.password and check_password_hash(user.password, form.password.data) :
+         login_user(user)
+         return redirect(url_for('dashboard'))
+      else :
+         flash("Login failed.. | Check password")
+   return render_template('auth/login.html', form = form)
+
+
+@app.route('/dashboard')
+@login_required
+def dashboard () :
+   user = current_user
+   return render_template('/dashboard.html',user = user)
+
+
+@app.route('/logout')
+@login_required
+def logout() :
+   logout_user()
+   return redirect(url_for('login'))
 
 if __name__ == '__main__':
     app.run(debug = True)
